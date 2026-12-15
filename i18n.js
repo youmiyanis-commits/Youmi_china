@@ -1,6 +1,7 @@
 /* YouMi China — local bilingual interface, no translation API. */
 (function(){
 const en={
+  "Открыть публикацию": "Open post",
   "Наши каналы": "Our channels",
   "Перейти на канал ↗": "Visit channel ↗",
   "Это предварительный просмотр. Все публикации доступны на самом канале.": "This is a preview. All posts are available on the channel itself.",
