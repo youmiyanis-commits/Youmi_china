@@ -260,6 +260,8 @@ html.hero-loading .hero{visibility:hidden}
 
 /* On-site channel preview, 75% of the viewport, no automatic external navigation. */
 .channel-open{cursor:pointer;background:#fff;color:var(--brand-deep)}.channel-dialog{position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 24px));height:75vh;height:75dvh;max-height:75vh;max-height:75dvh;max-width:calc(100% - 24px);padding:0;border:1px solid #d5e0ec;border-radius:22px;background:#fff;color:var(--brand-deep);box-shadow:0 24px 80px #071d3e50;overflow:hidden}.channel-dialog[open]{display:flex;flex-direction:column}.channel-dialog::backdrop{background:rgba(7,29,62,.60)}.channel-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);flex:none}.channel-dialog-label{font-size:14px;font-weight:800;color:var(--brand)}.channel-close{width:42px;height:42px;border:0;border-radius:12px;background:#f1f5fa;color:var(--brand);font-size:27px;cursor:pointer;line-height:1}.channel-dialog-body{flex:1;min-height:0;overflow:auto;padding:22px 20px;overscroll-behavior:contain}.channel-symbol{width:66px;height:66px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;border-radius:18px;margin:0 0 18px}.channel-dialog h2{font-size:24px;line-height:1.25;overflow-wrap:anywhere}.channel-handle{font-size:14px;color:var(--muted);margin:7px 0 18px}.channel-description{font-size:16px;line-height:1.55}.channel-hint{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}.channel-dialog-footer{padding:14px 18px;border-top:1px solid var(--line);flex:none}.channel-dialog-footer .btn{width:100%;min-height:48px}.channel-posts{margin-top:24px}.channel-posts[hidden]{display:none!important}.channel-posts h3{font-size:17px;margin-bottom:12px}.channel-post{padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#f7f9fc}.channel-post p{font-size:13px;color:var(--muted);margin-top:6px}body.channel-dialog-open{overflow:hidden}
+
+.channel-video-preview{position:relative;aspect-ratio:16/9;background:#071d3e;border-radius:10px;overflow:hidden;margin-bottom:10px}.channel-video-play{position:relative;width:100%;height:100%;display:block;padding:0;border:0;background:#071d3e;cursor:pointer}.channel-video-play img,.channel-video-preview iframe{width:100%;height:100%;display:block;object-fit:contain;border:0}.channel-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:40px;border-radius:12px;background:#c62828;color:white;font-size:23px}.channel-post strong{display:block;font-size:15px;line-height:1.4}.channel-post-link{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);margin-top:8px}.channel-post{padding:10px}.channel-posts{margin-top:18px}
 </style>
 <script>
 (function(){
@@ -689,18 +691,33 @@ let active=null,opener=null,data=null,loading=null;
 function populatePosts(){
  posts.replaceChildren();posts.hidden=true;if(!active||!data)return;
  const key=meta[active.dataset.channel][4];
- const found=data.filter(p=>p&&p.links&&typeof p.links[key]==='string'&&p.links[key].startsWith('https://')).slice(0,4);
+ const found=data.filter(p=>p&&p.links&&typeof p.links[key]==='string'&&p.links[key].startsWith('https://')).slice(0,6);
  if(!found.length)return;
  const h=document.createElement('h3');h.textContent=t('Публикации на канале');posts.append(h);
- found.forEach(p=>{const local=window.youmiLang?.()==='en'&&p.en?{...p,...p.en}:p;const article=document.createElement('article');article.className='channel-post';const head=document.createElement('strong');head.textContent=local.title||'';article.append(head);if(local.summary){const text=document.createElement('p');text.textContent=local.summary;article.append(text);}posts.append(article);});
+ found.forEach(p=>{
+ const local=window.youmiLang?.()==='en'&&p.en?{...p,...p.en}:p;
+ const article=document.createElement('article');article.className='channel-post';
+ const id=typeof p.youtubeId==='string'&&/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId)?p.youtubeId:'';
+ if(key==='youtube'&&id){
+ const media=document.createElement('div');media.className='channel-video-preview';
+ const play=document.createElement('button');play.type='button';play.className='channel-video-play';play.setAttribute('aria-label',t('Смотреть видео')+': '+local.title);
+ const img=document.createElement('img');img.src=p.poster;img.alt='';img.loading='lazy';img.decoding='async';play.append(img);
+ const overlay=document.createElement('span');overlay.className='channel-play-icon';overlay.textContent='▶';play.append(overlay);media.append(play);
+ play.addEventListener('click',()=>{posts.querySelectorAll('iframe').forEach(frame=>{const box=frame.parentElement;if(box._preview)box.replaceChildren(box._preview);});const frame=document.createElement('iframe');frame.title=local.title;frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';media._preview=play;media.replaceChildren(frame);});
+ article.append(media);
+ }
+ const head=document.createElement('strong');head.textContent=local.title||'';article.append(head);
+ if(local.summary){const text=document.createElement('p');text.textContent=local.summary;article.append(text);}
+ const link=document.createElement('a');link.className='channel-post-link';link.href=p.links[key];link.target='_blank';link.rel='noopener noreferrer';link.textContent=t('Открыть публикацию')+' ↗';article.append(link);posts.append(article);
+ });
  posts.hidden=false;
 }
 function render(){
  if(!active)return;const m=meta[active.dataset.channel];if(!m)return;
  title.textContent='YouMi China · '+t(active.dataset.channel);handle.textContent=m[0];desc.textContent=t(m[1]);symbol.textContent=m[3];symbol.style.background=m[2];visit.href=active.dataset.url;populatePosts();
 }
-document.querySelectorAll('.channel-open').forEach(b=>b.addEventListener('click',()=>{active=b;opener=b;render();if(!d.open)d.showModal();document.body.classList.add('channel-dialog-open');d.querySelector('.channel-dialog-body').scrollTop=0;close.focus({preventScroll:true});if(!loading&&!data){loading=fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(v=>{data=Array.isArray(v?.posts)?v.posts:[];populatePosts();}).catch(()=>{data=[];}).finally(()=>{loading=null;});}}));
-close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{document.body.classList.remove('channel-dialog-open');active=null;if(opener)opener.focus({preventScroll:true});});
+document.querySelectorAll('.channel-open').forEach(b=>b.addEventListener('click',()=>{active=b;opener=b;render();if(!d.open)d.showModal();document.body.classList.add('channel-dialog-open');d.querySelector('.channel-dialog-body').scrollTop=0;close.focus({preventScroll:true});if(!loading&&!data){loading=fetch('channels.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(v=>{data=Array.isArray(v?.posts)?v.posts:[];populatePosts();}).catch(()=>{data=[];}).finally(()=>{loading=null;});}}));
+close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{document.body.classList.remove('channel-dialog-open');active=null;posts.replaceChildren();posts.hidden=true;if(opener)opener.focus({preventScroll:true});});
 document.addEventListener('youmi-language-change',()=>{if(d.open)render();});
 })();
 </script>
