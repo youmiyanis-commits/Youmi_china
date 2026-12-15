@@ -1,6 +1,8 @@
 /* YouMi China — local bilingual interface, no translation API. */
 (function(){
 const en={
+  "Новости нашей компании, полезные материалы о визах, бизнесе и жизни в Китае.": "Company news and useful articles about visas, business and life in China.",
+  "Наши каналы и социальные сети": "Our channels and social media",
   "Перейти к содержанию": "Skip to content",
   "Консалтинг в Китае": "Consulting in China",
   "Услуги": "Services",
