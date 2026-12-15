@@ -244,6 +244,9 @@ html.hero-loading .hero{visibility:hidden}
 
 /* Compact bilingual switch in the mobile and desktop header. */
 .language-switch{display:inline-flex;align-items:center;gap:2px;flex:none;padding:3px;border:1px solid #d5e0ec;border-radius:10px;background:#f4f7fb;order:2}.language-switch button{border:0;background:transparent;color:#0b2f61;border-radius:7px;padding:5px 8px;min-height:32px;font-size:12px;font-weight:800;cursor:pointer}.language-switch button[aria-pressed=true]{color:#fff;background:#0b2f61}.language-switch button:focus-visible{outline:2px solid #cf2336;outline-offset:2px}.nav{order:1}.mobile-toggle{order:3}.header-inner{gap:12px}.header .nav{gap:14px}.header .nav a{white-space:nowrap}@media(min-width:821px) and (max-width:1100px){.header .nav{gap:10px;font-size:12px}.header .nav .btn{padding:9px 12px}.header-inner{gap:8px}.language-switch button{padding:4px 6px}}@media(max-width:820px){.language-switch{margin-left:auto;order:1}.mobile-toggle{order:2}.header-inner{gap:12px}.header .nav{order:3}.header .nav a{white-space:normal}}@media(max-width:360px){.header-inner{gap:7px}.language-switch button{padding:4px 6px}}
+
+/* External video destinations only; no embedded player or video downloads. */
+.news-platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.news-platform{flex:1 1 95px;display:flex;justify-content:center;align-items:center;text-align:center;padding:11px 9px;border-radius:10px;font-size:13px;font-weight:800;min-height:44px;background:var(--brand);color:#fff}.news-platform-youtube{background:#b91c1c}.news-platform-instagram{background:#9e2866}.news-platform-rutube{background:#102844}.news-platform:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.news-media .news-play{text-align:center}.news-media{max-height: min(60vh,480px)}
 </style>
 <script>
 (function(){
@@ -621,27 +624,34 @@ const feed=document.getElementById('newsFeed'),filters=[...document.querySelecto
 if(!feed)return;let posts=[],filter='all',loaded=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function safeMedia(value){if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return (u.origin===location.origin||u.protocol==='https:')?u.href:'';}catch(e){return '';}}
-function pauseOther(media){feed.querySelectorAll('video').forEach(v=>{if(v!==media)v.pause();});feed.querySelectorAll('iframe').forEach(i=>{if(i!==media){const wrap=i.parentNode;const restore=wrap._restore;if(restore)restore();}});}
+function videoLinks(p){
+ const out=[];
+ function accept(value,platform){try{const u=new URL(value);if(u.protocol!=='https:')return '';const host=u.hostname.toLowerCase(),path=u.pathname;
+ if(platform==='YouTube'&&((['youtube.com','www.youtube.com','m.youtube.com'].includes(host)&&((path==='/watch'&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get('v')||''))||/^\/(shorts|live)\/[A-Za-z0-9_-]{11}\/?$/.test(path)))||(host==='youtu.be'&&/^\/[A-Za-z0-9_-]{11}\/?$/.test(path))))return u.href;
+ if(platform==='Instagram'&&['instagram.com','www.instagram.com'].includes(host)&&/^\/(reel|reels|p|tv)\/[A-Za-z0-9_-]+\/?$/.test(path))return u.href;
+ if(platform==='RUTUBE'&&['rutube.ru','www.rutube.ru'].includes(host)&&/^\/video\/[A-Za-z0-9_-]+\/?$/.test(path))return u.href;
+ }catch(e){}return '';}
+ const yt=p.youtubeUrl||p.links?.youtube||(/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId||'')?'https://www.youtube.com/shorts/'+p.youtubeId:'');
+ [['YouTube',yt],['Instagram',p.instagramUrl||p.links?.instagram],['RUTUBE',p.rutubeUrl||p.links?.rutube]].forEach(([name,url])=>{const href=accept(url,name);if(href)out.push({name,href});});return out;
+}
 function videoBox(p){
  const m=el('div','news-media'+(p.orientation==='landscape'?' news-landscape':''));const poster=safeMedia(p.poster);
- const yt=typeof p.youtubeId==='string'&&/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId)?p.youtubeId:'';
- const src=safeMedia(p.video);
- function restore(){m.replaceChildren();if(poster){const img=el('img');img.src=poster;img.alt='';img.loading='lazy';m.append(img);}
- const button=el('button','news-play');button.type='button';button.setAttribute('aria-label',tr('Смотреть: ')+p.title);button.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';button.append(el('span','',tr('Смотреть видео')));m.append(button);
- button.addEventListener('click',()=>{if(yt){const i=el('iframe');i.title=p.title;i.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&playsinline=1&rel=0';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;m.replaceChildren(i);pauseOther(i);}else if(src){const v=el('video');v.src=src;v.controls=true;v.playsInline=true;v.preload='metadata';if(poster)v.poster=poster;m.replaceChildren(v);pauseOther(v);v.addEventListener('play',()=>pauseOther(v));const promise=v.play();if(promise)promise.catch(()=>{});}});}
- m._restore=restore;restore();return m;
+ if(poster){const img=el('img');img.src=poster;img.alt='';img.loading='lazy';m.append(img);}
+ const links=videoLinks(p);if(!links.length)return m;
+ const link=el('a','news-play');link.href=links[0].href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',tr('Смотреть: ')+p.title+' — '+links[0].name);link.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';link.append(el('span','',tr('Смотреть видео')+' ↗'));m.append(link);return m;
 }
+function platformButtons(p){const box=el('div','news-platforms');videoLinks(p).forEach(({name,href})=>{const link=el('a','news-platform news-platform-'+name.toLowerCase(),name+' ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',tr('Смотреть: ')+p.title+' — '+name);box.append(link);});return box;}
 function render(){
  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
  feed.replaceChildren();
  const selected=posts.filter(p=>filter==='all'||p.type===filter);
  if(!selected.length){feed.append(el('p','news-empty',tr(!loaded?'Загружаем публикации…':filter==='video'?'Здесь будут новые видео YouMi China. Пока больше роликов можно посмотреть на нашем YouTube-канале.':'Публикации скоро появятся.')));return;}
  selected.forEach(raw=>{const p=window.youmiLang?.()==='en'&&raw.en?{...raw,...raw.en}:raw;const card=el('article','news-item');if(p.type==='video'){card.append(videoBox(p));}else if(safeMedia(p.poster)){const img=el('img','news-item-image');img.src=safeMedia(p.poster);img.alt='';img.loading='lazy';card.append(img);}
- const content=el('div','news-item-content'),meta=el('div','news-meta');meta.append(el('strong','',tr(p.category||(p.type==='video'?'Видео':'Новости'))));if(/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')){const time=el('time','','');time.dateTime=p.date;const date=new Date(p.date+'T12:00:00');if(!isNaN(date))time.textContent=date.toLocaleDateString(window.youmiLang?.()==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});meta.append(time);}content.append(meta,el('h3','',p.title));if(p.summary)content.append(el('p','',p.summary));if(p.body){const d=el('details');d.append(el('summary','',tr('Читать подробнее')),el('p','',p.body));content.append(d);}card.append(content);feed.append(card);});
+ const content=el('div','news-item-content'),meta=el('div','news-meta');meta.append(el('strong','',tr(p.category||(p.type==='video'?'Видео':'Новости'))));if(/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')){const time=el('time','','');time.dateTime=p.date;const date=new Date(p.date+'T12:00:00');if(!isNaN(date))time.textContent=date.toLocaleDateString(window.youmiLang?.()==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});meta.append(time);}content.append(meta,el('h3','',p.title));if(p.summary)content.append(el('p','',p.summary));if(p.type==='video')content.append(platformButtons(p));if(p.body){const d=el('details');d.append(el('summary','',tr('Читать подробнее')),el('p','',p.body));content.append(d);}card.append(content);feed.append(card);});
 }
 filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));
 document.addEventListener('youmi-language-change',render);
-fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Feed unavailable');return r.json();}).then(data=>{posts=Array.isArray(data.posts)?data.posts.filter(p=>p&&typeof p.title==='string'&&(p.type==='article'||(p.type==='video'&&(safeMedia(p.video)||/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId||''))))):[];loaded=true;render();}).catch(()=>{loaded=true;render();});
+fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Feed unavailable');return r.json();}).then(data=>{posts=Array.isArray(data.posts)?data.posts.filter(p=>p&&typeof p.title==='string'&&(p.type==='article'||(p.type==='video'&&videoLinks(p).length>0))):[];loaded=true;render();}).catch(()=>{loaded=true;render();});
 })();
 </script>
 </body>
