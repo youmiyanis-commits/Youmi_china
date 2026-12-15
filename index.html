@@ -253,6 +253,10 @@ html.hero-loading .hero{visibility:hidden}
 /* Equal social button sizes, including narrow mobile screens. */
 .news-follow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:10px}.news-follow p{grid-column:1/-1}.news-follow .btn{width:100%;min-width:0;height:54px;min-height:54px;padding:8px 10px;justify-content:center;align-items:center;text-align:center;white-space:nowrap;line-height:1.2;font-size:15px}
 @media(max-width:820px){.news-follow{grid-template-columns:repeat(2,minmax(0,1fr))}.news-follow .btn{font-size:clamp(13px,3.8vw,15px)}.news-follow .btn:last-child:nth-child(even){grid-column:1/-1}}
+
+/* Compact article previews and a distinct social channels section. */
+.news-section{padding:60px 0}.news-intro{font-size:15px;line-height:1.55}.news-item-content{padding:16px 18px}.news-item h3{font-size:19px;line-height:1.32;margin-bottom:8px}.news-item p{font-size:14px;line-height:1.55}.news-item details{margin-top:9px}.news-item summary{font-size:14px;padding:5px 0}.news-meta{font-size:11px;margin-bottom:8px}.news-feed{gap:14px}.channels-section{background:#fff;border-top:1px solid var(--line);padding:48px 0}.channels-section h2{font-size:clamp(23px,3.3vw,34px);line-height:1.2}.channels-section .news-follow{margin-top:20px}
+@media(max-width:620px){.news-section{padding:42px 0}.news-item-content{padding:15px 16px}.news-item h3{font-size:17px;line-height:1.35}.news-item p{font-size:14px;line-height:1.55}.news-item summary{font-size:14px}.news-feed{gap:12px}.channels-section{padding:34px 0}.channels-section .news-follow{margin-top:17px}.channels-section .news-follow .btn:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <script>
 (function(){
@@ -432,8 +436,12 @@ html.hero-loading .hero{visibility:hidden}
     <h2>Новости</h2>
     <p class="news-intro">Новости нашей компании, полезные материалы о визах, бизнесе и жизни в Китае.</p>
     <div id="newsFeed" class="news-feed" aria-live="polite"><p class="news-empty">Загружаем публикации…</p></div>
+  </div>
+</section>
+  <section class="section channels-section" id="channels" aria-labelledby="channelsTitle">
+  <div class="wrap">
+    <h2 id="channelsTitle">Наши каналы и социальные сети</h2>
     <div class="news-follow">
-      <p>Наши каналы и социальные сети</p>
       <a class="btn light" href="https://youtube.com/@youmichina" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       <a class="btn light" href="https://www.instagram.com/youmi_cn" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a class="btn light" href="https://rutube.ru/channel/83897241" target="_blank" rel="noopener noreferrer">RUTUBE ↗</a>
