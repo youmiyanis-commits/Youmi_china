@@ -1,6 +1,16 @@
 /* YouMi China — local bilingual interface, no translation API. */
 (function(){
 const en={
+  "Наши каналы": "Our channels",
+  "Перейти на канал ↗": "Visit channel ↗",
+  "Это предварительный просмотр. Все публикации доступны на самом канале.": "This is a preview. All posts are available on the channel itself.",
+  "Публикации на канале": "Channel posts",
+  "Короткие видео и обзоры о жизни, бизнесе и возможностях в Китае.": "Short videos and insights about life, business and opportunities in China.",
+  "Reels, фотографии и истории о жизни в Китае, визах и бизнесе.": "Reels, photos and stories about life in China, visas and business.",
+  "Видео YouMi China о Китае, переезде и предпринимательстве.": "YouMi China videos about China, relocation and entrepreneurship.",
+  "Новости, полезные материалы и информация об услугах YouMi China.": "News, useful articles and information about YouMi China services.",
+  "Публикации и новости YouMi China о жизни и бизнесе в Китае.": "YouMi China posts and news about life and business in China.",
+
   "Telegram-канал ↗": "Telegram channel ↗",
   "ВКонтакте ↗": "VK ↗",
   "Новости нашей компании, полезные материалы о визах, бизнесе и жизни в Китае.": "Company news and useful articles about visas, business and life in China.",
