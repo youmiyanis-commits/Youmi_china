@@ -197,6 +197,19 @@ body.service-dialog-open{overflow:hidden}
 
 /* Lightweight five-second logo animation, static artwork remains the fallback. */
 .motion-logo{display:inline-grid;position:relative;place-items:center;flex:none;max-width:100%;isolation:isolate}.motion-logo img,.motion-logo video{grid-area:1/1;display:block}.motion-logo video{width:100%;height:100%;max-width:100%;object-fit:contain;opacity:0;pointer-events:none;mix-blend-mode:multiply}.motion-logo.is-playing img{opacity:0}.motion-logo.is-playing video{opacity:1}.hero-card .motion-logo{width:min(220px,100%)}.hero-card .motion-logo img{max-width:100%}.brand .motion-logo{width:128px;height:60px}.brand .motion-logo video{width:128px;height:60px}@media(max-width:540px){.brand .motion-logo,.brand .motion-logo video{width:114px;height:54px}.hero-card .motion-logo{width:min(190px,100%)}}@media(prefers-reduced-motion:reduce){.motion-logo video{display:none!important}.motion-logo img{opacity:1!important}}
+
+/* Align the visible ink of the motion logo with the cropped static mark. */
+.motion-logo{display:inline-grid;position:relative;place-items:center;overflow:visible}
+.motion-logo img{grid-area:1/1;display:block;transition:opacity 180ms ease-in-out}
+.motion-logo video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:translate(-1.6%,3.8%) scale(1.08);transform-origin:center;opacity:0;transition:opacity 180ms ease-in-out;pointer-events:none}
+.motion-logo.is-playing img{opacity:0}
+.motion-logo.is-playing video{opacity:1}
+.brand .motion-logo{width:128px;height:60px}
+.brand .motion-logo video,.brand .motion-logo img{width:100%;height:100%;max-width:none;object-fit:contain}
+.hero-card .motion-logo{width:min(220px,100%);height:140px}
+.hero-card .logo-panel .motion-logo img{width:100%;height:100%;max-height:none;object-fit:contain}
+@media(max-width:540px){.brand .motion-logo{width:114px;height:54px}.brand .motion-logo video{width:100%;height:100%}.hero-card .motion-logo{width:min(190px,100%);height:112px}}
+@media(prefers-reduced-motion:reduce){.motion-logo img{opacity:1!important;transition:none!important}.motion-logo video{display:none!important}}
 </style>
 </head>
 <body id="top">
