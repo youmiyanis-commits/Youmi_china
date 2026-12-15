@@ -6,7 +6,13 @@
       "category": "Бизнес",
       "title": "С чего начать открытие компании в Китае?",
       "summary": "Прежде чем регистрировать компанию, определите вид деятельности, структуру бизнеса и дальнейшие планы.",
-      "body": "На консультации мы разбираем вашу задачу, обсуждаем этапы регистрации, необходимые документы и расходы. Открытие компании само по себе не гарантирует получение разрешения на работу или ВНЖ. Подготовку этих документов нужно планировать отдельно."
+      "body": "На консультации мы разбираем вашу задачу, обсуждаем этапы регистрации, необходимые документы и расходы. Открытие компании само по себе не гарантирует получение разрешения на работу или ВНЖ. Подготовку этих документов нужно планировать отдельно.",
+      "en": {
+        "category": "Business",
+        "title": "How to start a company in China",
+        "summary": "Before registering a company, define its business activities, structure and future plans.",
+        "body": "During a consultation, we discuss your needs, registration stages, required documents and expenses. Company registration alone does not guarantee a work permit or residence permit. These applications should be planned separately."
+      }
     },
     {
       "id": "visas-start",
@@ -14,7 +20,13 @@
       "category": "Визы и ВНЖ",
       "title": "Как подготовиться к оформлению визы в Китай",
       "summary": "Начните с цели поездки и подходящей категории визы.",
-      "body": "Для деловых поездок, работы, учёбы и семейного визита предусмотрены разные категории документов. Мы помогаем разобраться в вариантах, подготовить документы и согласовать порядок оформления. Условия и сроки зависят от вашей ситуации."
+      "body": "Для деловых поездок, работы, учёбы и семейного визита предусмотрены разные категории документов. Мы помогаем разобраться в вариантах, подготовить документы и согласовать порядок оформления. Условия и сроки зависят от вашей ситуации.",
+      "en": {
+        "category": "Visas and residence permits",
+        "title": "How to prepare for a Chinese visa application",
+        "summary": "Start by identifying the purpose of your trip and the appropriate visa category.",
+        "body": "Business travel, employment, study and family visits require different document categories. We help you understand the options, prepare documents and agree on the application process. Requirements and timelines depend on your situation."
+      }
     }
   ]
 }
