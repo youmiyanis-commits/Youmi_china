@@ -162,6 +162,9 @@ html{scroll-padding-top:95px}.brand img{width:128px;height:64px;object-fit:conta
 .footer .mini-logo{background:none;border-radius:0;padding:0}
 .footer-brand-text{font-size:23px;font-weight:800;color:#fff;letter-spacing:-.03em}
 @media(max-width:540px){.brand img{width:114px;height:54px}.hero-card .logo-panel img{width:190px;max-height:112px}.hero-card .logo-panel{padding:0}}
+
+/* Direct messenger contacts */
+.contact-links button.network,.wechat-actions button.network{font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;width:100%}.wechat-details[hidden]{display:none}.wechat-details{margin-top:12px;padding:16px;border:1px solid #7990ab;border-radius:12px;background:#ffffff0b}.wechat-details p{margin:0 0 10px;font-size:14px}.wechat-actions{display:flex;flex-wrap:wrap;gap:8px}.wechat-actions .network{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border:1px solid #7990ab;background:#ffffff0b;border-radius:10px;color:white;font-size:14px;font-weight:700;width:auto!important}.contact-links .network:focus-visible,.wechat-actions .network:focus-visible{outline:2px solid white;outline-offset:3px}
 </style>
 </head>
 <body id="top">
@@ -178,7 +181,7 @@ html{scroll-padding-top:95px}.brand img{width:128px;height:64px;object-fit:conta
       <a href="#about">О нас</a>
       <a href="#process">Процесс</a>
       <a href="#contact">Контакты</a>
-      <a href="https://t.me/youmi_china" target="_blank" rel="noopener noreferrer" class="btn dark">Telegram ↗</a>
+      <a href="https://t.me/You_mi_china" target="_blank" rel="noopener noreferrer" class="btn dark">Telegram ↗</a>
     </nav>
   </div>
 </header>
@@ -321,7 +324,7 @@ html{scroll-padding-top:95px}.brand img{width:128px;height:64px;object-fit:conta
         <div class="title-kicker" style="color:#ffb7bf">04 / Контакты</div>
         <h2 style="color:#fff">Обсудим ваши планы на Китай?</h2>
         <p>Напишите, какая задача у вас сейчас: виза, карта АТЭС, переезд, открытие компании, счёт или другой вопрос по Китаю. Выберите удобный мессенджер или подготовьте текст обращения.</p>
-        <div class="contact-links" aria-label="Мессенджеры"><span class="network pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7A8.6 8.6 0 1 1 20.5 11.6Z"/><path d="M8 7.5c-2 2 3 8 6.5 8.5 1 .1 2-1 2-2l-3-1.6-1.3 1c-1.6-.7-3-2.1-3.5-3.5l.8-1.2L8 7.5Z"/></svg><span>WhatsApp<small>Ссылка уточняется</small></span></span><a class="network" href="https://t.me/youmi_china" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 4l-4 17-6-5-3 3v-6l9-6-11 5z"/></svg><span>Telegram</span><span class="network-arrow" aria-hidden="true">↗</span></a><span class="network pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 14a7 7 0 1 1 3-6M5 13l-2 2 .7-3M20 17l1 3-3-1a6 6 0 1 1 2-2Z"/><path d="M7 6.5h.1m3.8 0h.1m3.5 6h.1m3.8 0h.1" stroke-width="2.8"/></svg><span>WeChat<small>Ссылка уточняется</small></span></span></div><p class="contact-note">Telegram — наш канал; личный контакт для сообщений уточняется.</p>
+        <div class="contact-links" aria-label="Мессенджеры"><a class="network" href="https://wa.me/79255678008" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7A8.6 8.6 0 1 1 20.5 11.6Z"/><path d="M8 7.5c-2 2 3 8 6.5 8.5 1 .1 2-1 2-2l-3-1.6-1.3 1c-1.6-.7-3-2.1-3.5-3.5l.8-1.2L8 7.5Z"/></svg><span>WhatsApp<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://t.me/You_mi_china" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 4l-4 17-6-5-3 3v-6l9-6-11 5z"/></svg><span>Telegram<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></a><button class="network" type="button" id="wechatContact" aria-expanded="false" aria-controls="wechatDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 14a7 7 0 1 1 3-6M5 13l-2 2 .7-3M20 17l1 3-3-1a6 6 0 1 1 2-2Z"/><path d="M7 6.5h.1m3.8 0h.1m3.5 6h.1m3.8 0h.1" stroke-width="2.8"/></svg><span>WeChat<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></button></div><div id="wechatDetails" class="wechat-details" hidden><p>Наш WeChat ID: <strong>YouMi_China</strong></p><p>Скопируйте ID, откройте WeChat и найдите нас через «Добавить контакт».</p><div class="wechat-actions"><button type="button" id="wechatCopy" class="network">Скопировать ID</button><a class="network" href="weixin://">Открыть WeChat ↗</a></div><p id="wechatStatus" role="status"></p></div><p class="contact-note">Выберите удобный мессенджер, чтобы связаться с нами напрямую.</p>
       </div>
       <form class="contact-card" id="requestForm">
         <h3>Подготовить обращение</h3>
@@ -439,5 +442,7 @@ document.getElementById('copyBtn').addEventListener('click', async () => {
   }catch(e){/* CSS blend remains as fallback */}
  };source.src=logos[0].src;
 })();
+</script><script>
+(function(){const b=document.getElementById('wechatContact'),d=document.getElementById('wechatDetails'),c=document.getElementById('wechatCopy'),st=document.getElementById('wechatStatus');if(!b||!d||!c||!st)return;b.addEventListener('click',()=>{d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));});c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('YouMi_China');st.textContent='ID скопирован. Откройте WeChat.';}catch(e){st.textContent='Скопируйте ID вручную: YouMi_China';}});})();
 </script></body>
 </html>
