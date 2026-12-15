@@ -1,6 +1,10 @@
 /* YouMi China — local bilingual interface, no translation API. */
 (function(){
 const en={
+  "Видео YouMi China с YouTube": "YouMi China videos from YouTube",
+  "Пока показываем видео нашего YouTube-канала. Все публикации этой площадки доступны по кнопке «Перейти на канал».": "For now, these previews are from our YouTube channel. Visit this platform's channel to see all its posts.",
+  "Смотреть на YouTube": "Watch on YouTube",
+
   "Открыть публикацию": "Open post",
   "Наши каналы": "Our channels",
   "Перейти на канал ↗": "Visit channel ↗",
