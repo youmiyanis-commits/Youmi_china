@@ -247,6 +247,8 @@ html.hero-loading .hero{visibility:hidden}
 
 /* External video destinations only; no embedded player or video downloads. */
 .news-platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.news-platform{flex:1 1 95px;display:flex;justify-content:center;align-items:center;text-align:center;padding:11px 9px;border-radius:10px;font-size:13px;font-weight:800;min-height:44px;background:var(--brand);color:#fff}.news-platform-youtube{background:#b91c1c}.news-platform-instagram{background:#9e2866}.news-platform-rutube{background:#102844}.news-platform:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.news-media .news-play{text-align:center}.news-media{max-height: min(60vh,480px)}
+
+.news-follow p{flex-basis:100%}.news-follow .btn{flex:1 1 125px}.news-feed{margin-top:22px}
 </style>
 <script>
 (function(){
@@ -281,7 +283,7 @@ html.hero-loading .hero{visibility:hidden}
       <a href="#services">Услуги</a>
       <a href="#about">О нас</a>
       <a href="#process">Процесс</a>
-      <a href="#news">Новости и видео</a>
+      <a href="#news">Новости</a>
       <a href="#contact">Контакты</a>
       <a href="https://t.me/You_mi_china" target="_blank" rel="noopener noreferrer" class="btn dark">Telegram ↗</a>
     </nav>
@@ -423,17 +425,14 @@ html.hero-loading .hero{visibility:hidden}
   <section class="section news-section" id="news">
   <div class="wrap">
     <div class="title-kicker">04 / YouMi China</div>
-    <h2>Новости и видео</h2>
-    <p class="news-intro">Рассказываем о визах, бизнесе и жизни в Китае. Полезные материалы, короткие видео и новости нашей компании.</p>
-    <div class="news-filters" role="group" aria-label="Тип публикации">
-      <button type="button" class="news-filter" data-filter="all" aria-pressed="true">Все</button>
-      <button type="button" class="news-filter" data-filter="article" aria-pressed="false">Статьи и новости</button>
-      <button type="button" class="news-filter" data-filter="video" aria-pressed="false">Видео</button>
-    </div>
+    <h2>Новости</h2>
+    <p class="news-intro">Новости нашей компании, полезные материалы о визах, бизнесе и жизни в Китае.</p>
     <div id="newsFeed" class="news-feed" aria-live="polite"><p class="news-empty">Загружаем публикации…</p></div>
     <div class="news-follow">
-      <p>Больше видео и публикаций — в наших социальных сетях.</p>
+      <p>Наши каналы и социальные сети</p>
       <a class="btn light" href="https://youtube.com/@youmichina" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <a class="btn light" href="https://www.instagram.com/youmi_cn" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a class="btn light" href="https://rutube.ru/channel/83897241" target="_blank" rel="noopener noreferrer">RUTUBE ↗</a>
       <a class="btn light" href="https://t.me/youmi_china" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
     </div>
   </div>
@@ -620,8 +619,8 @@ document.querySelectorAll('.fixed-logo').forEach(w=>{
 })();
 </script><script>
 (function(){
-const feed=document.getElementById('newsFeed'),filters=[...document.querySelectorAll('.news-filter')];
-if(!feed)return;let posts=[],filter='all',loaded=false;
+const feed=document.getElementById('newsFeed');
+if(!feed)return;let posts=[],loaded=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function safeMedia(value){if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return (u.origin===location.origin||u.protocol==='https:')?u.href:'';}catch(e){return '';}}
 function videoLinks(p){
@@ -634,22 +633,14 @@ function videoLinks(p){
  const yt=p.youtubeUrl||p.links?.youtube||(/^[A-Za-z0-9_-]{11}$/.test(p.youtubeId||'')?'https://www.youtube.com/shorts/'+p.youtubeId:'');
  [['YouTube',yt],['Instagram',p.instagramUrl||p.links?.instagram],['RUTUBE',p.rutubeUrl||p.links?.rutube]].forEach(([name,url])=>{const href=accept(url,name);if(href)out.push({name,href});});return out;
 }
-function videoBox(p){
- const m=el('div','news-media'+(p.orientation==='landscape'?' news-landscape':''));const poster=safeMedia(p.poster);
- if(poster){const img=el('img');img.src=poster;img.alt='';img.loading='lazy';m.append(img);}
- const links=videoLinks(p);if(!links.length)return m;
- const link=el('a','news-play');link.href=links[0].href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',tr('Смотреть: ')+p.title+' — '+links[0].name);link.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';link.append(el('span','',tr('Смотреть видео')+' ↗'));m.append(link);return m;
-}
 function platformButtons(p){const box=el('div','news-platforms');videoLinks(p).forEach(({name,href})=>{const link=el('a','news-platform news-platform-'+name.toLowerCase(),name+' ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',tr('Смотреть: ')+p.title+' — '+name);box.append(link);});return box;}
 function render(){
- filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
  feed.replaceChildren();
- const selected=posts.filter(p=>filter==='all'||p.type===filter);
- if(!selected.length){feed.append(el('p','news-empty',tr(!loaded?'Загружаем публикации…':filter==='video'?'Здесь будут новые видео YouMi China. Пока больше роликов можно посмотреть на нашем YouTube-канале.':'Публикации скоро появятся.')));return;}
- selected.forEach(raw=>{const p=window.youmiLang?.()==='en'&&raw.en?{...raw,...raw.en}:raw;const card=el('article','news-item');if(p.type==='video'){card.append(videoBox(p));}else if(safeMedia(p.poster)){const img=el('img','news-item-image');img.src=safeMedia(p.poster);img.alt='';img.loading='lazy';card.append(img);}
- const content=el('div','news-item-content'),meta=el('div','news-meta');meta.append(el('strong','',tr(p.category||(p.type==='video'?'Видео':'Новости'))));if(/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')){const time=el('time','','');time.dateTime=p.date;const date=new Date(p.date+'T12:00:00');if(!isNaN(date))time.textContent=date.toLocaleDateString(window.youmiLang?.()==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});meta.append(time);}content.append(meta,el('h3','',p.title));if(p.summary)content.append(el('p','',p.summary));if(p.type==='video')content.append(platformButtons(p));if(p.body){const d=el('details');d.append(el('summary','',tr('Читать подробнее')),el('p','',p.body));content.append(d);}card.append(content);feed.append(card);});
+ const selected=posts;
+ if(!selected.length){feed.append(el('p','news-empty',tr(!loaded?'Загружаем публикации…':'Публикации скоро появятся.')));return;}
+ selected.forEach(raw=>{const p=window.youmiLang?.()==='en'&&raw.en?{...raw,...raw.en}:raw;const card=el('article','news-item');if(safeMedia(p.poster)){const img=el('img','news-item-image');img.src=safeMedia(p.poster);img.alt='';img.loading='lazy';card.append(img);}
+ const content=el('div','news-item-content'),meta=el('div','news-meta');meta.append(el('strong','',tr(p.category||'Новости')));if(/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')){const time=el('time','','');time.dateTime=p.date;const date=new Date(p.date+'T12:00:00');if(!isNaN(date))time.textContent=date.toLocaleDateString(window.youmiLang?.()==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',year:'numeric'});meta.append(time);}content.append(meta,el('h3','',p.title));if(p.summary)content.append(el('p','',p.summary));if(videoLinks(p).length)content.append(platformButtons(p));if(p.body){const d=el('details');d.append(el('summary','',tr('Читать подробнее')),el('p','',p.body));content.append(d);}card.append(content);feed.append(card);});
 }
-filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));
 document.addEventListener('youmi-language-change',render);
 fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Feed unavailable');return r.json();}).then(data=>{posts=Array.isArray(data.posts)?data.posts.filter(p=>p&&typeof p.title==='string'&&(p.type==='article'||(p.type==='video'&&videoLinks(p).length>0))):[];loaded=true;render();}).catch(()=>{loaded=true;render();});
 })();
