@@ -224,6 +224,9 @@ body.service-dialog-open{overflow:hidden}
 
 /* Seamless logo on the light-gray hero card; no isolated white tile. */
 .hero-card .fixed-logo{isolation:auto;background:transparent}.hero-card .fixed-logo-canvas{background:transparent;mix-blend-mode:multiply}.hero-card .logo-panel{background:transparent}
+
+/* Messenger handoff: no server form submission or bot. */
+.request-options[hidden]{display:none!important}.request-options{margin-top:20px;padding-top:18px;border-top:1px solid #dce5ef;scroll-margin-top:12px}.request-options h4{font-size:20px;color:var(--brand-deep);margin:0 0 8px;line-height:1.3}.request-options .btn{width:100%;margin-top:10px;min-height:48px;text-align:center}.request-options .btn svg{width:22px;height:22px;flex:none}.request-wa{background:#087b52;color:white}.request-tg{background:#187caf;color:white}.request-options textarea{min-height:130px;font-weight:400}.request-options .small{line-height:1.5}
 </style>
 </head>
 <body id="top">
@@ -386,13 +389,13 @@ body.service-dialog-open{overflow:hidden}
         <div class="contact-links" aria-label="Мессенджеры"><a class="network" href="https://wa.me/79255678008" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7A8.6 8.6 0 1 1 20.5 11.6Z"/><path d="M8 7.5c-2 2 3 8 6.5 8.5 1 .1 2-1 2-2l-3-1.6-1.3 1c-1.6-.7-3-2.1-3.5-3.5l.8-1.2L8 7.5Z"/></svg><span>WhatsApp<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://t.me/You_mi_china" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 4l-4 17-6-5-3 3v-6l9-6-11 5z"/></svg><span>Telegram<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></a><button class="network" type="button" id="wechatContact" aria-expanded="false" aria-controls="wechatDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 14a7 7 0 1 1 3-6M5 13l-2 2 .7-3M20 17l1 3-3-1a6 6 0 1 1 2-2Z"/><path d="M7 6.5h.1m3.8 0h.1m3.5 6h.1m3.8 0h.1" stroke-width="2.8"/></svg><span>WeChat<small>Написать нам</small></span><span class="network-arrow" aria-hidden="true">↗</span></button></div><div id="wechatDetails" class="wechat-details" hidden><p>Наш WeChat ID: <strong>YouMi_China</strong></p><p>Скопируйте ID, откройте WeChat и найдите нас через «Добавить контакт».</p><div class="wechat-actions"><button type="button" id="wechatCopy" class="network">Скопировать ID</button><a class="network" href="weixin://">Открыть WeChat ↗</a></div><p id="wechatStatus" role="status"></p></div><p class="contact-note">Выберите удобный мессенджер, чтобы связаться с нами напрямую.</p>
       </div>
       <form class="contact-card" id="requestForm">
-        <h3>Подготовить обращение</h3>
+        <h3>Оставить заявку</h3>
         <label class="field">Ваше имя
-          <input id="name" type="text" placeholder="Как к вам обращаться">
+          <input id="name" type="text" autocomplete="given-name" maxlength="100" placeholder="Как к вам обращаться">
         </label>
         <label class="field">Интересующая услуга
           <select id="topic">
-            <option>Выберите услугу</option>
+            <option value="">Выберите услугу</option>
             <option>Визы и ВНЖ</option>
             <option>Карты АТЭС</option>
             <option>Открытие компании</option>
@@ -403,15 +406,21 @@ body.service-dialog-open{overflow:hidden}
           </select>
         </label>
         <label class="field">Ваш вопрос
-          <textarea id="question" placeholder="Кратко опишите вашу ситуацию"></textarea>
+          <textarea id="question" required maxlength="1500" placeholder="Кратко опишите вашу ситуацию"></textarea>
         </label>
-        <button class="btn dark" type="submit" style="width:100%;margin-top:18px">Подготовить сообщение</button>
-        <p class="small">Форма не отправляет данные автоматически. Она только формирует текст обращения на вашем устройстве.</p>
-        <label class="field" id="draftBlock" style="display:none">Готовый текст
-          <textarea id="draftText"></textarea>
-        </label>
-        <button class="btn light" id="copyBtn" type="button" style="display:none;width:100%;margin-top:10px">Скопировать текст</button>
-        <p class="small" id="statusText"></p>
+        <button class="btn dark" type="submit" style="width:100%;margin-top:18px">Отправить заявку</button>
+        <p class="small">Выберите мессенджер после заполнения формы. Сообщение откроется в вашем чате с YouMi China — останется нажать «Отправить».</p>
+        <div class="request-options" id="requestOptions" hidden>
+          <h4 id="requestOptionsTitle" tabindex="-1">Куда отправить заявку?</h4>
+          <label class="field" id="draftBlock">Ваше сообщение
+            <textarea id="draftText" maxlength="1800"></textarea>
+          </label>
+          <a class="btn request-wa" id="sendWhatsApp" target="_blank" rel="noopener noreferrer" href="https://wa.me/79255678008"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7A8.6 8.6 0 1 1 20.5 11.6Z"/><path d="M8 7.5c-2 2 3 8 6.5 8.5 1 .1 2-1 2-2l-3-1.6-1.3 1c-1.6-.7-3-2.1-3.5-3.5l.8-1.2L8 7.5Z"/></svg>Отправить в WhatsApp</a>
+          <a class="btn request-tg" id="sendTelegram" target="_blank" rel="noopener noreferrer" href="https://t.me/You_mi_china"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 4l-4 17-6-5-3 3v-6l9-6-11 5z"/></svg>Отправить в Telegram</a>
+          <button class="btn light" id="copyBtn" type="button" style="width:100%;margin-top:8px">Скопировать текст</button>
+          <p class="small">Если мессенджер не подставил текст, скопируйте его и вставьте в чат вручную. Заявка поступит нам только после вашей отправки в мессенджере.</p>
+        </div>
+        <p class="small" id="statusText" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -443,6 +452,15 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 
 const form = document.getElementById('requestForm');
 const statusText = document.getElementById('statusText');
+const requestOptions = document.getElementById('requestOptions');
+const draft = document.getElementById('draftText');
+const wa = document.getElementById('sendWhatsApp');
+const tg = document.getElementById('sendTelegram');
+function updateRequestLinks(){
+  const text = encodeURIComponent(draft.value.trim());
+  wa.href = 'https://wa.me/79255678008?text=' + text;
+  tg.href = 'https://t.me/You_mi_china?text=' + text;
+}
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('name').value.trim();
@@ -454,23 +472,26 @@ form.addEventListener('submit', (e) => {
     return;
   }
   const lines = ['Здравствуйте!' + (name ? ' Меня зовут ' + name + '.' : '')];
-  if (topic && topic !== 'Выберите услугу') lines.push('Интересует: ' + topic + '.');
+  if (topic) lines.push('Интересует: ' + topic + '.');
   lines.push('Вопрос: ' + question);
-  document.getElementById('draftText').value = lines.join('\n');
-  document.getElementById('draftBlock').style.display = 'block';
-  document.getElementById('copyBtn').style.display = 'inline-flex';
-  statusText.textContent = 'Сообщение готово. Можно скопировать текст и отправить его в Telegram.';
+  draft.value = lines.join('\n');
+  updateRequestLinks();
+  requestOptions.hidden = false;
+  statusText.textContent = '';
+  document.getElementById('requestOptionsTitle').focus({preventScroll:true});
+  requestOptions.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 });
-
+draft.addEventListener('input',updateRequestLinks);
+['name','topic','question'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{requestOptions.hidden=true;statusText.textContent='';}));
+[wa,tg].forEach(a=>a.addEventListener('click',e=>{if(!draft.value.trim()){e.preventDefault();statusText.textContent='Введите текст сообщения.';draft.focus();return;}updateRequestLinks();}));
 document.getElementById('copyBtn').addEventListener('click', async () => {
-  const area = document.getElementById('draftText');
   try {
-    await navigator.clipboard.writeText(area.value);
-    statusText.textContent = 'Текст скопирован. Теперь его можно отправить в Telegram.';
+    await navigator.clipboard.writeText(draft.value);
+    statusText.textContent = 'Текст скопирован. Его можно вставить в чат.';
   } catch (err) {
-    area.focus();
-    area.select();
-    statusText.textContent = 'Текст выделен. Если автоматическое копирование не сработало, скопируйте его вручную.';
+    draft.focus();
+    draft.select();
+    statusText.textContent = 'Текст выделен. Скопируйте его вручную.';
   }
 });
 </script>
