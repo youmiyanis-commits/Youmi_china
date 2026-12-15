@@ -168,6 +168,30 @@ html{scroll-padding-top:95px}.brand img{width:128px;height:64px;object-fit:conta
 
 /* Keep mobile statistic headings readable without mid-word breaks. */
 .stats-grid .stat{min-width:0}.stats-grid .stat strong{overflow-wrap:normal;word-break:normal;hyphens:none}.stats-grid .stat span{line-height:1.55}.stats-grid{align-items:stretch}@media(max-width:540px){.stats-grid .stat{padding:16px 14px}.stats-grid .stat strong{font-size:clamp(17px,4.7vw,21px);line-height:1.2}.stats-grid .stat span{font-size:13px}}@media(max-width:340px){.stats-grid .stat{padding:12px 10px}.stats-grid .stat strong{font-size:16px}}
+
+/* Service cards open a full-screen detail dialog without navigating away. */
+.service-card{position:relative;cursor:pointer;transition:border-color .18s,box-shadow .18s;background:#f8f9fb;border:1.06px solid var(--brand)}
+.service-card:hover,.service-card:focus-within{border-color:var(--brand);box-shadow:0 6px 24px #0b2f6115}
+.service-open{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:20px;padding:0;border:0;background:none;color:var(--brand);font-weight:800;text-align:left;cursor:pointer}
+.service-open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.service-open:focus-visible{outline:2px solid var(--brand);outline-offset:5px}
+.service-dialog{position:fixed;inset:0;margin:0;padding:0;border:0;background:#f7f9fc;color:var(--text);width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;z-index:100}
+.service-dialog:not([open]){display:none}
+.service-dialog::backdrop{background:#071d3e}
+.service-dialog-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #d9e3ef;z-index:2}
+.service-back,.service-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;border:0;color:var(--brand);font-weight:800;cursor:pointer}
+.service-back{font-size:16px;padding:8px 4px}.service-close{width:44px;font-size:34px;line-height:1;border:1px solid #d9e3ef;border-radius:12px}
+.service-dialog-body{width:min(760px,100%);margin:0 auto;padding:36px 24px calc(48px + env(safe-area-inset-bottom))}
+.service-dialog-body h2{font-size:clamp(30px,6vw,48px);overflow-wrap:break-word}
+.service-intro{font-size:18px;margin:20px 0 30px;color:var(--muted)}
+.service-dialog-body h3{font-size:22px;color:var(--brand-deep)}
+.service-dialog-body ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:12px}
+.service-dialog-body li{position:relative;padding:16px 16px 16px 42px;border:1.06px solid var(--brand);background:#fff;border-radius:14px;overflow-wrap:break-word}
+.service-dialog-body li:before{content:"✓";position:absolute;left:16px;color:var(--brand);font-weight:800}
+.service-note{font-size:14px;color:var(--muted);margin:20px 0 26px}
+body.service-dialog-open{overflow:hidden}
+.hero-point{border:1.06px solid var(--brand);background:#f4f6f9}
+@media(max-width:540px){.service-dialog-body{padding:28px 20px calc(36px + env(safe-area-inset-bottom))}.service-dialog-body .btn{width:100%}.service-dialog-bar{padding-top:max(12px,env(safe-area-inset-top))}}
 </style>
 </head>
 <body id="top">
@@ -240,32 +264,32 @@ html{scroll-padding-top:95px}.brand img{width:128px;height:64px;object-fit:conta
           <div class="service-icon">签</div>
           <h3>Визы и ВНЖ</h3>
           <p>Туристические, деловые, рабочие, семейные и учебные визы, а также помощь в оформлении разрешений на работу и проживание.</p>
-        </article>
+        <button class="service-open" type="button" data-service="0" aria-label="Подробнее: Визы и ВНЖ" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
         <article class="card service-card">
           <div class="service-icon">AP</div>
           <h3>Карты АТЭС</h3>
           <p>Консультации и помощь в оформлении карты АТЭС для деловых поездок: подача, документы, практические нюансы и сроки.</p>
-        </article>
+        <button class="service-open" type="button" data-service="1" aria-label="Подробнее: Карты АТЭС" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
         <article class="card service-card">
           <div class="service-icon">企</div>
           <h3>Открытие компаний</h3>
           <p>Регистрация компании в Китае, подготовка структуры запуска, последовательность шагов и организационные вопросы.</p>
-        </article>
+        <button class="service-open" type="button" data-service="2" aria-label="Подробнее: Открытие компаний" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
         <article class="card service-card">
           <div class="service-icon">¥</div>
           <h3>Банковские счета</h3>
           <p>Подготовка к открытию личных и корпоративных счетов, помощь с документами и ориентиры по процессу.</p>
-        </article>
+        <button class="service-open" type="button" data-service="3" aria-label="Подробнее: Банковские счета" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
         <article class="card service-card">
           <div class="service-icon">税</div>
           <h3>Бухгалтерское сопровождение</h3>
           <p>Консультации по ведению бизнеса, организации бухгалтерского сопровождения и текущим операционным вопросам.</p>
-        </article>
+        <button class="service-open" type="button" data-service="4" aria-label="Подробнее: Бухгалтерское сопровождение" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
         <article class="card service-card">
           <div class="service-icon">家</div>
           <h3>Переезд и адаптация</h3>
           <p>Практические рекомендации для переезда в Китай: быт, первые шаги, семья, дети, ориентация на месте и повседневные задачи.</p>
-        </article>
+        <button class="service-open" type="button" data-service="5" aria-label="Подробнее: Переезд и адаптация" aria-haspopup="dialog"><span>Подробнее</span><span aria-hidden="true">→</span></button></article>
       </div>
     </div>
   </section>
@@ -447,5 +471,17 @@ document.getElementById('copyBtn').addEventListener('click', async () => {
 })();
 </script><script>
 (function(){const b=document.getElementById('wechatContact'),d=document.getElementById('wechatDetails'),c=document.getElementById('wechatCopy'),st=document.getElementById('wechatStatus');if(!b||!d||!c||!st)return;b.addEventListener('click',()=>{d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));});c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('YouMi_China');st.textContent='ID скопирован. Откройте WeChat.';}catch(e){st.textContent='Скопируйте ID вручную: YouMi_China';}});})();
+</script><dialog id="serviceDialog" class="service-dialog" aria-labelledby="serviceDialogTitle"><div class="service-dialog-bar"><button type="button" id="serviceBack" class="service-back">← Назад</button><button type="button" id="serviceClose" class="service-close" aria-label="Закрыть">×</button></div><div class="service-dialog-body"><div class="title-kicker">YouMi China / Услуги</div><h2 id="serviceDialogTitle"></h2><p id="serviceDialogIntro" class="service-intro"></p><h3>Чем мы можем помочь</h3><ul id="serviceDialogList"></ul><p id="serviceDialogNote" class="service-note"></p><a class="btn dark" id="serviceContact" href="#contact">Обсудить вашу задачу</a></div></dialog><script>
+(function(){
+const services=[{"title":"Визы и ВНЖ","intro":"Помогаем выбрать подходящий вариант оформления документов для въезда, работы, учёбы или проживания в Китае.","items":["Деловые, туристические, семейные, учебные и рабочие визы.","Подготовка документов для подачи на визу.","Помощь в оформлении разрешения на работу и вида на жительство.","Консультации по требованиям, срокам и порядку оформления."],"note":"Условия оформления зависят от цели поездки, гражданства и исходных документов."},{"title":"Карты АТЭС","intro":"Помогаем предпринимателям и специалистам разобраться в оформлении карты для деловых поездок в экономики АТЭС.","items":["Консультация по условиям получения карты.","Подготовка необходимых документов и помощь с подачей.","Разъяснение порядка использования карты и ограничений на въезд."],"note":"Возможность получения карты и сроки рассмотрения зависят от действующих требований."},{"title":"Открытие компаний","intro":"Помогаем подготовиться к запуску собственного бизнеса в Китае и разобраться в этапах регистрации компании.","items":["Консультация по структуре компании и видам деятельности.","Подготовка документов для регистрации и получение бизнес-лицензии.","Организационные вопросы: юридический адрес, печати, банковский счёт.","Планирование дальнейших шагов после регистрации."],"note":"Регистрация компании сама по себе не гарантирует получение разрешения на работу или ВНЖ."},{"title":"Банковские счета","intro":"Консультируем по вопросам открытия личных и корпоративных банковских счетов в Китае и Гонконге.","items":["Подбор вариантов с учётом цели открытия счёта.","Подготовка документов и информации для банка.","Разъяснение порядка подачи заявки и требований к клиенту."],"note":"Окончательное решение об открытии счёта принимает банк."},{"title":"Бухгалтерское сопровождение","intro":"Помогаем предпринимателям организовать бухгалтерское обслуживание и разобраться в текущих вопросах ведения бизнеса в Китае.","items":["Организация бухгалтерского обслуживания компании.","Консультации по документообороту и взаимодействию с бухгалтерией.","Разъяснение основных организационных вопросов отчётности и работы компании."],"note":"Объём услуг и стоимость согласовываются индивидуально."},{"title":"Переезд и адаптация","intro":"Делимся практическим опытом жизни в Китае с 2018 года и консультируем по подготовке к переезду.","items":["Планирование переезда и подготовка документов.","Консультации по аренде жилья и бытовым вопросам.","Информация о школах, детских садах и повседневной жизни.","Практические рекомендации для семей и предпринимателей."],"note":"Это информационно-консультационные услуги, а не организация туристических поездок."}];
+const d=document.getElementById('serviceDialog'),title=document.getElementById('serviceDialogTitle'),intro=document.getElementById('serviceDialogIntro'),list=document.getElementById('serviceDialogList'),note=document.getElementById('serviceDialogNote'),back=document.getElementById('serviceBack'),close=document.getElementById('serviceClose'),contact=document.getElementById('serviceContact');
+let opener=null,scroll=0,afterClose=null,active=null;
+function show(i){if(!Number.isInteger(i)||!services[i])return;const item=services[i];if(!d.open){scroll=window.scrollY;opener=document.querySelector('[data-service="'+i+'"]');document.body.classList.add('service-dialog-open');d.showModal();}active=i;title.textContent=item.title;intro.textContent=item.intro;list.replaceChildren(...item.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));note.textContent=item.note;d.scrollTop=0;close.focus({preventScroll:true});}
+function hide(){if(d.open)d.close();document.body.classList.remove('service-dialog-open');active=null;if(opener){opener.focus({preventScroll:true});opener=null;}window.scrollTo({top:scroll,behavior:'instant'});if(afterClose){const fn=afterClose;afterClose=null;fn();}}
+function requestClose(){if(history.state&&history.state.youmiService!=null){history.back();}else hide();}
+document.querySelectorAll('.service-open').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.service);history.pushState({...history.state,youmiService:i},'');show(i);}));
+back.addEventListener('click',requestClose);close.addEventListener('click',requestClose);d.addEventListener('cancel',e=>{e.preventDefault();requestClose();});contact.addEventListener('click',e=>{e.preventDefault();afterClose=()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'});requestClose();});
+window.addEventListener('popstate',e=>{const i=e.state?.youmiService;if(Number.isInteger(i)&&services[i])show(i);else if(d.open)hide();});if(Number.isInteger(history.state?.youmiService))show(history.state.youmiService);
+})();
 </script></body>
 </html>
