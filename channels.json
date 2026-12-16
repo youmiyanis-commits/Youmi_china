@@ -135,6 +135,46 @@
         "instagram": "https://www.instagram.com/reel/DZZ2Z2mIeve/"
       },
       "poster": "https://youmi-china.onrender.com/IMG_20261216_110305.jpg"
+    },
+    {
+      "id": "rutube-22966a388faad5891ce2cad9de11af83",
+      "title": "Видео YouMi China № 1",
+      "en": {
+        "title": "YouMi China video #1"
+      },
+      "links": {
+        "rutube": "https://rutube.ru/video/22966a388faad5891ce2cad9de11af83/"
+      }
+    },
+    {
+      "id": "rutube-2c7f3613429bd41044eb7c58b44fa647",
+      "title": "Видео YouMi China № 2",
+      "en": {
+        "title": "YouMi China video #2"
+      },
+      "links": {
+        "rutube": "https://rutube.ru/video/2c7f3613429bd41044eb7c58b44fa647/"
+      }
+    },
+    {
+      "id": "rutube-3ed2433b5bc7f8414c29ae067542675d",
+      "title": "Видео YouMi China № 3",
+      "en": {
+        "title": "YouMi China video #3"
+      },
+      "links": {
+        "rutube": "https://rutube.ru/video/3ed2433b5bc7f8414c29ae067542675d/"
+      }
+    },
+    {
+      "id": "rutube-44a171597410c0722793cc1059cd5ab8",
+      "title": "Видео YouMi China № 4",
+      "en": {
+        "title": "YouMi China video #4"
+      },
+      "links": {
+        "rutube": "https://rutube.ru/video/44a171597410c0722793cc1059cd5ab8/"
+      }
     }
   ]
 }
