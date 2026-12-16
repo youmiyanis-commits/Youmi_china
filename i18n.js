@@ -9,7 +9,7 @@ const en={
   "Общество с ограниченной ответственностью с единственным иностранным учредителем (физическое лицо)": "Limited liability company, wholly owned by a foreign individual",
   "Законный представитель": "Legal representative",
   "Вид деятельности": "Business sector",
-  "Деловые услуги (商务服务业)": "Business services (商务服务业)",
+  "Компания, работающая в сфере деловых и коммерческих услуг (консалтинг, бизнес-услуги и т. п.).": "A company operating in the business and commercial services sector (consulting, business services, etc.).",
   "Юридический адрес": "Registered address",
   "Регистрирующий орган": "Registration authority",
   "Бизнес-лицензия (копия)": "Business licence (copy)",
