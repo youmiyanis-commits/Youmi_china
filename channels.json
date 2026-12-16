@@ -47,6 +47,46 @@
         "youtube": "https://www.youtube.com/watch?v=xtDjBn9QroU"
       },
       "youtubeId": "xtDjBn9QroU"
+    },
+    {
+      "id": "telegram-95",
+      "title": "Публикация YouMi China № 95",
+      "en": {
+        "title": "YouMi China post #95"
+      },
+      "links": {
+        "telegram": "https://t.me/youmi_china/95"
+      }
+    },
+    {
+      "id": "telegram-85",
+      "title": "Публикация YouMi China № 85",
+      "en": {
+        "title": "YouMi China post #85"
+      },
+      "links": {
+        "telegram": "https://t.me/youmi_china/85"
+      }
+    },
+    {
+      "id": "telegram-73",
+      "title": "Публикация YouMi China № 73",
+      "en": {
+        "title": "YouMi China post #73"
+      },
+      "links": {
+        "telegram": "https://t.me/youmi_china/73"
+      }
+    },
+    {
+      "id": "telegram-49",
+      "title": "Публикация YouMi China № 49",
+      "en": {
+        "title": "YouMi China post #49"
+      },
+      "links": {
+        "telegram": "https://t.me/youmi_china/49"
+      }
     }
   ]
 }
