@@ -8,8 +8,6 @@ const en={
   "Организационно-правовая форма": "Company type",
   "Общество с ограниченной ответственностью с единственным иностранным учредителем (физическое лицо)": "Limited liability company, wholly owned by a foreign individual",
   "Законный представитель": "Legal representative",
-  "Дата регистрации": "Date of incorporation",
-  "Зарегистрированный капитал": "Registered capital",
   "Вид деятельности": "Business sector",
   "Деловые услуги (商务服务业)": "Business services (商务服务业)",
   "Юридический адрес": "Registered address",
