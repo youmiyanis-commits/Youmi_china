@@ -1,6 +1,25 @@
 /* YouMi China — local bilingual interface, no translation API. */
 (function(){
 const en={
+  "Юридическая информация": "Legal information",
+  "Регистрационные данные компании согласно китайской бизнес-лицензии (营业执照).": "Company registration details as stated on the Chinese business licence (营业执照).",
+  "Официальное название компании": "Registered company name",
+  "Единый код общественного кредита (USCC)": "Unified Social Credit Code (USCC)",
+  "Организационно-правовая форма": "Company type",
+  "Общество с ограниченной ответственностью с единственным иностранным учредителем (физическое лицо)": "Limited liability company, wholly owned by a foreign individual",
+  "Законный представитель": "Legal representative",
+  "Дата регистрации": "Date of incorporation",
+  "Зарегистрированный капитал": "Registered capital",
+  "Вид деятельности": "Business sector",
+  "Деловые услуги (商务服务业)": "Business services (商务服务业)",
+  "Юридический адрес": "Registered address",
+  "Регистрирующий орган": "Registration authority",
+  "Бизнес-лицензия (копия)": "Business licence (copy)",
+  "Открыть в полном размере ↗": "Open full-size copy ↗",
+  "Изображение лицензии пока недоступно.": "The licence image is not available yet.",
+  "Регистрационные сведения можно проверить в государственном реестре предприятий КНР.": "Company registration details can be checked in China's national enterprise registry.",
+  "Государственный реестр КНР ↗": "China's national enterprise registry ↗",
+
   "Видео YouMi China с YouTube": "YouMi China videos from YouTube",
   "Пока показываем видео нашего YouTube-канала. Все публикации этой площадки доступны по кнопке «Перейти на канал».": "For now, these previews are from our YouTube channel. Visit this platform's channel to see all its posts.",
   "Смотреть на YouTube": "Watch on YouTube",
