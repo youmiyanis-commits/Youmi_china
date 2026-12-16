@@ -264,6 +264,8 @@ html.hero-loading .hero{visibility:hidden}
 .channel-video-preview{position:relative;aspect-ratio:16/9;background:#071d3e;border-radius:10px;overflow:hidden;margin-bottom:10px}.channel-video-play{position:relative;width:100%;height:100%;display:block;padding:0;border:0;background:#071d3e;cursor:pointer}.channel-video-play img,.channel-video-preview iframe{width:100%;height:100%;display:block;object-fit:contain;border:0}.channel-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:40px;border-radius:12px;background:#c62828;color:white;font-size:23px}.channel-post strong{display:block;font-size:15px;line-height:1.4}.channel-post-link{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);margin-top:8px}.channel-post{padding:10px}.channel-posts{margin-top:18px}
 
 .channel-source-note{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}.channel-static-poster{width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin-bottom:10px}.channel-social-embed{aspect-ratio:9/14;max-height:480px}.channel-video-play:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+.legal-footer{margin-top:22px;padding-top:16px;border-top:1px solid #ffffff25}.legal-open{background:none;border:0;padding:5px 0;color:#d0dbe8;font-size:12px;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.legal-dialog{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 24px));max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--text);background:white;box-shadow:0 24px 80px #071d3e50}.legal-dialog[open]{display:flex;flex-direction:column}.legal-dialog::backdrop{background:#071d3e99}.legal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}.legal-head h2{font-size:clamp(19px,4.5vw,25px);line-height:1.2}.legal-head button{flex:none}.legal-body{overflow:auto;min-height:0;padding:18px 20px 24px;overscroll-behavior:contain}.legal-intro,.legal-note{font-size:13px;color:var(--muted);line-height:1.6}.legal-details{margin:18px 0 24px}.legal-details>div{padding:10px 0;border-bottom:1px solid var(--line)}.legal-details dt{font-size:12px;color:var(--muted);font-weight:700}.legal-details dd{margin:4px 0 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}.legal-body h3{font-size:17px;margin-bottom:12px}.license-preview img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.license-preview .btn{width:100%;margin:12px 0;border:1px solid var(--line);font-size:14px}.license-preview[hidden],.legal-note[hidden]{display:none!important}.legal-registry{display:inline-block;font-size:13px;color:var(--brand);text-decoration:underline;margin-top:8px}.legal-body .legal-note{margin-top:14px}body.legal-dialog-open{overflow:hidden}
 </style>
 <script>
 (function(){
@@ -502,6 +504,7 @@ html.hero-loading .hero{visibility:hidden}
     </div>
     <div class="footer-social"><h3>Мы в социальных сетях</h3><div class="social-grid"><a class="network" href="https://t.me/youmi_china" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 4l-4 17-6-5-3 3v-6l9-6-11 5z"/></svg><span>Telegram</span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://www.instagram.com/youmi_cn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.1" stroke-width="3"/></svg><span>Instagram</span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://youtube.com/@youmichina" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span>YouTube</span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://www.facebook.com/share/19zTmjUkx3/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .6-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/></svg><span>Facebook</span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://rutube.ru/channel/83897241" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V4h9a5 5 0 0 1 0 10H5m7 0 7 6"/></svg><span>RUTUBE</span><span class="network-arrow" aria-hidden="true">↗</span></a><a class="network" href="https://vk.ru/youmi_china" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c1 8 5 12 10 12h1v-5c3 0 4 3 6 5h3c-1-3-3-5-5-6 2-2 3-4 4-6h-3c-1 3-3 5-5 6V6h-3v9c-2-1-4-4-5-9z"/></svg><span>ВКонтакте</span><span class="network-arrow" aria-hidden="true">↗</span></a></div></div><a class="back-top" href="#top">Наверх ↑</a>
   </div>
+  <div class="wrap legal-footer"><button type="button" class="legal-open" id="legalOpen">Юридическая информация</button></div>
 </footer>
 
 <script src="i18n.js"></script>
@@ -733,6 +736,31 @@ document.querySelectorAll('.channel-open').forEach(b=>b.addEventListener('click'
 close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{document.body.classList.remove('channel-dialog-open');active=null;posts.replaceChildren();posts.hidden=true;if(opener)opener.focus({preventScroll:true});});
 document.addEventListener('youmi-language-change',()=>{if(d.open)render();});
 })();
+</script>
+<dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalTitle">
+<div class="legal-head"><h2 id="legalTitle">Юридическая информация</h2><button type="button" class="channel-close" id="legalClose" aria-label="Закрыть">×</button></div>
+<div class="legal-body">
+<p class="legal-intro">Регистрационные данные компании согласно китайской бизнес-лицензии (营业执照).</p>
+<dl class="legal-details"><div><dt>Официальное название компании</dt><dd>广州优米国际商务咨询有限公司</dd></div>
+<div><dt>Единый код общественного кредита (USCC)</dt><dd>91440113MAKMDG251R</dd></div>
+<div><dt>Организационно-правовая форма</dt><dd>Общество с ограниченной ответственностью с единственным иностранным учредителем (физическое лицо)</dd></div>
+<div><dt>Законный представитель</dt><dd>IANIS MIKHEL</dd></div>
+<div><dt>Дата регистрации</dt><dd>04.09.2026</dd></div>
+<div><dt>Зарегистрированный капитал</dt><dd>200 000 CNY</dd></div>
+<div><dt>Вид деятельности</dt><dd>Деловые услуги (商务服务业)</dd></div>
+<div><dt>Юридический адрес</dt><dd>广州市番禺区大石街礼绿路1号123室（部位：01）</dd></div>
+<div><dt>Регистрирующий орган</dt><dd>广州市番禺区市场监督管理局</dd></div></dl>
+<h3>Бизнес-лицензия (копия)</h3>
+<div id="licensePreview" class="license-preview" hidden><a href="business-license.jpg" target="_blank" rel="noopener noreferrer"><img id="licenseImage" alt="Копия бизнес-лицензии YouMi China" width="1536" height="1084"></a><a class="btn light" href="business-license.jpg" target="_blank" rel="noopener noreferrer">Открыть в полном размере ↗</a></div>
+<p class="legal-note" id="licenseUnavailable" hidden>Изображение лицензии пока недоступно.</p>
+<p class="legal-note">Регистрационные сведения можно проверить в государственном реестре предприятий КНР.</p>
+<a class="legal-registry" href="https://www.gsxt.gov.cn/" target="_blank" rel="noopener noreferrer">Государственный реестр КНР ↗</a>
+</div></dialog>
+<script>
+(function(){const d=document.getElementById('legalDialog'),opener=document.getElementById('legalOpen'),close=document.getElementById('legalClose'),img=document.getElementById('licenseImage'),preview=document.getElementById('licensePreview'),unavailable=document.getElementById('licenseUnavailable');if(!d||!opener)return;
+img.addEventListener('load',()=>{preview.hidden=false;unavailable.hidden=true;});img.addEventListener('error',()=>{preview.hidden=true;unavailable.hidden=false;img.removeAttribute('src');});
+opener.addEventListener('click',()=>{d.showModal();document.body.classList.add('legal-dialog-open');d.querySelector('.legal-body').scrollTop=0;close.focus({preventScroll:true});if(!img.getAttribute('src')){unavailable.hidden=true;img.src='business-license.jpg';}});
+close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{document.body.classList.remove('legal-dialog-open');opener.focus({preventScroll:true});});})();
 </script>
 </body>
 </html>
