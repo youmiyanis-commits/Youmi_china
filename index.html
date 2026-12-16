@@ -749,7 +749,7 @@ document.addEventListener('youmi-language-change',()=>{if(d.open)render();});
 <div><dt>Юридический адрес</dt><dd>广州市番禺区大石街礼绿路1号123室（部位：01）</dd></div>
 <div><dt>Регистрирующий орган</dt><dd>广州市番禺区市场监督管理局</dd></div></dl>
 <h3>Бизнес-лицензия (копия)</h3>
-<div id="licensePreview" class="license-preview" hidden><a href="business-license.jpg" target="_blank" rel="noopener noreferrer"><img id="licenseImage" alt="Копия бизнес-лицензии YouMi China" width="1536" height="1084"></a><a class="btn light" href="business-license.jpg" target="_blank" rel="noopener noreferrer">Открыть в полном размере ↗</a></div>
+<div id="licensePreview" class="license-preview" hidden><a href="IMG_20261205_104007.jpg" target="_blank" rel="noopener noreferrer"><img id="licenseImage" alt="Копия бизнес-лицензии YouMi China" width="1536" height="1084"></a><a class="btn light" href="IMG_20261205_104007.jpg" target="_blank" rel="noopener noreferrer">Открыть в полном размере ↗</a></div>
 <p class="legal-note" id="licenseUnavailable" hidden>Изображение лицензии пока недоступно.</p>
 <p class="legal-note">Регистрационные сведения можно проверить в государственном реестре предприятий КНР.</p>
 <a class="legal-registry" href="https://www.gsxt.gov.cn/" target="_blank" rel="noopener noreferrer">Государственный реестр КНР ↗</a>
@@ -757,7 +757,7 @@ document.addEventListener('youmi-language-change',()=>{if(d.open)render();});
 <script>
 (function(){const d=document.getElementById('legalDialog'),opener=document.getElementById('legalOpen'),close=document.getElementById('legalClose'),img=document.getElementById('licenseImage'),preview=document.getElementById('licensePreview'),unavailable=document.getElementById('licenseUnavailable');if(!d||!opener)return;
 img.addEventListener('load',()=>{preview.hidden=false;unavailable.hidden=true;});img.addEventListener('error',()=>{preview.hidden=true;unavailable.hidden=false;img.removeAttribute('src');});
-opener.addEventListener('click',()=>{d.showModal();document.body.classList.add('legal-dialog-open');d.querySelector('.legal-body').scrollTop=0;close.focus({preventScroll:true});if(!img.getAttribute('src')){unavailable.hidden=true;img.src='business-license.jpg';}});
+opener.addEventListener('click',()=>{d.showModal();document.body.classList.add('legal-dialog-open');d.querySelector('.legal-body').scrollTop=0;close.focus({preventScroll:true});if(!img.getAttribute('src')){unavailable.hidden=true;img.src='IMG_20261205_104007.jpg';}});
 close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{document.body.classList.remove('legal-dialog-open');opener.focus({preventScroll:true});});})();
 </script>
 </body>
